@@ -1,0 +1,27 @@
+[1.496s] Invoking command in '/home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(EntornoROS) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(EntornoROS) /home/adrianchs/Dev/Python/EntornoROS/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup/build --no-deps symlink_data
+[1.634s] running develop
+[1.701s] running egg_info
+[1.701s] creating robot_bringup.egg-info
+[1.708s] writing robot_bringup.egg-info/PKG-INFO
+[1.708s] writing dependency_links to robot_bringup.egg-info/dependency_links.txt
+[1.708s] writing requirements to robot_bringup.egg-info/requires.txt
+[1.708s] writing top-level names to robot_bringup.egg-info/top_level.txt
+[1.708s] writing manifest file 'robot_bringup.egg-info/SOURCES.txt'
+[1.722s] reading manifest file 'robot_bringup.egg-info/SOURCES.txt'
+[1.722s] writing manifest file 'robot_bringup.egg-info/SOURCES.txt'
+[1.731s] running build_ext
+[1.731s] Creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/lib/python3.12/site-packages/robot-bringup.egg-link (link to .)
+[1.731s] 
+[1.731s] Installed /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup
+[1.731s] running symlink_data
+[1.731s] creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/share/ament_index
+[1.731s] creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/share/ament_index/resource_index
+[1.732s] creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/share/ament_index/resource_index/packages
+[1.732s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup/resource/robot_bringup -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/share/ament_index/resource_index/packages
+[1.732s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup/package.xml -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/share/robot_bringup
+[1.732s] creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/share/robot_bringup/launch
+[1.732s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup/launch/rviz_bringup_2.launch.py -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/share/robot_bringup/launch
+[1.732s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup/launch/rviz_bringup_3.launch.py -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/share/robot_bringup/launch
+[1.732s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup/launch/trajectory_bringup.launch.py -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/share/robot_bringup/launch
+[1.732s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup/launch/rviz_bringup.launch.py -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/share/robot_bringup/launch
+[1.764s] Invoked command in '/home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(EntornoROS) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_bringup/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(EntornoROS) /home/adrianchs/Dev/Python/EntornoROS/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_bringup/build --no-deps symlink_data

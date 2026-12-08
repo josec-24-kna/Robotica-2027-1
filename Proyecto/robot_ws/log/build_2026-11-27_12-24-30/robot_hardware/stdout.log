@@ -1,0 +1,22 @@
+running develop
+running egg_info
+creating robot_hardware.egg-info
+writing robot_hardware.egg-info/PKG-INFO
+writing dependency_links to robot_hardware.egg-info/dependency_links.txt
+writing entry points to robot_hardware.egg-info/entry_points.txt
+writing requirements to robot_hardware.egg-info/requires.txt
+writing top-level names to robot_hardware.egg-info/top_level.txt
+writing manifest file 'robot_hardware.egg-info/SOURCES.txt'
+reading manifest file 'robot_hardware.egg-info/SOURCES.txt'
+writing manifest file 'robot_hardware.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_hardware/lib/python3.12/site-packages/robot-hardware.egg-link (link to .)
+Installing robot_hardware script to /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_hardware/lib/robot_hardware
+
+Installed /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_hardware
+running symlink_data
+creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_hardware/share/ament_index
+creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_hardware/share/ament_index/resource_index
+creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_hardware/share/ament_index/resource_index/packages
+symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_hardware/resource/robot_hardware -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_hardware/share/ament_index/resource_index/packages
+symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_hardware/package.xml -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_hardware/share/robot_hardware

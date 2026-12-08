@@ -1,0 +1,14 @@
+package.xml
+setup.cfg
+setup.py
+resource/robot_kinematics
+robot_kinematics/Kinematics.py
+robot_kinematics/__init__.py
+robot_kinematics/robot_trajectory_publisher.py
+robot_kinematics.egg-info/PKG-INFO
+robot_kinematics.egg-info/SOURCES.txt
+robot_kinematics.egg-info/dependency_links.txt
+robot_kinematics.egg-info/entry_points.txt
+robot_kinematics.egg-info/requires.txt
+robot_kinematics.egg-info/top_level.txt
+robot_kinematics.egg-info/zip-safe

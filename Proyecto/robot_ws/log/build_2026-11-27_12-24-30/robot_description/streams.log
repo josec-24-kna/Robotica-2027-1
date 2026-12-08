@@ -1,0 +1,30 @@
+[1.463s] Invoking command in '/home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(EntornoROS) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(EntornoROS) /home/adrianchs/Dev/Python/EntornoROS/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/build --no-deps symlink_data
+[1.603s] running develop
+[1.674s] running egg_info
+[1.674s] creating robot_description.egg-info
+[1.681s] writing robot_description.egg-info/PKG-INFO
+[1.682s] writing dependency_links to robot_description.egg-info/dependency_links.txt
+[1.682s] writing requirements to robot_description.egg-info/requires.txt
+[1.682s] writing top-level names to robot_description.egg-info/top_level.txt
+[1.682s] writing manifest file 'robot_description.egg-info/SOURCES.txt'
+[1.696s] reading manifest file 'robot_description.egg-info/SOURCES.txt'
+[1.696s] writing manifest file 'robot_description.egg-info/SOURCES.txt'
+[1.704s] running build_ext
+[1.704s] Creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/lib/python3.12/site-packages/robot-description.egg-link (link to .)
+[1.705s] 
+[1.705s] Installed /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description
+[1.705s] running symlink_data
+[1.705s] creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/ament_index
+[1.705s] creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/ament_index/resource_index
+[1.705s] creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/ament_index/resource_index/packages
+[1.705s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/resource/robot_description -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/ament_index/resource_index/packages
+[1.705s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/package.xml -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description
+[1.705s] creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/rviz
+[1.705s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/rviz/rviz.conf.rviz -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/rviz
+[1.705s] creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/urdf
+[1.706s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/urdf/robot_rrr.urdf -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/urdf
+[1.706s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/urdf/robot_rrr_2.urdf -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/urdf
+[1.706s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/urdf/robot_rrr_3.urdf -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/urdf
+[1.706s] creating /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/meshes
+[1.706s] symbolically linking /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/meshes/link.stl -> /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/meshes
+[1.731s] Invoked command in '/home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(EntornoROS) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(EntornoROS) /home/adrianchs/Dev/Python/EntornoROS/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/adrianchs/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/build --no-deps symlink_data
