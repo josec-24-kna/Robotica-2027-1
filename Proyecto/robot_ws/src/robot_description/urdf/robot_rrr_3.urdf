@@ -1,64 +1,86 @@
+<!-- Etiqueta raíz: define el nombre del robot y activa el espacio de nombres de Xacro -->
 <robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <!--Propiedades-->
-  <xacro:property name="length" value="0.3"/>
-  <xacro:property name="width" value="0.05"/>
+
+  <!-- =================================================================== -->
+  <!-- PROPIEDADES (VARIABLES): Valores reutilizables en todo el archivo   -->
+  <!-- =================================================================== -->
+  <xacro:property name="length" value="0.3"/> <!-- Longitud estándar (sin usar abajo) -->
+  <xacro:property name="width" value="0.05"/> <!-- Grosor estándar (sin usar abajo) -->
+  <!-- Nombre del paquete de ROS donde se guardan los archivos de mallas 3D -->
   <xacro:property name="pkg" value="robot_description"/>
-  <!--Materiales-->
+
+  <!-- =================================================================== -->
+  <!-- MATERIALES GLOBALES: Colores reutilizables por nombre               -->
+  <!-- =================================================================== -->
   <material name="black">
-    <color rgba="0 0 0 1"/>
+    <color rgba="0 0 0 1"/> <!-- Negro sólido -->
   </material>
   <material name="cyan">
-    <color rgba="0 1 1 1"/>
+    <color rgba="0 1 1 1"/> <!-- Cian sólido -->
   </material>
   <material name="magenta">
-    <color rgba="1 0 1 1"/>
+    <color rgba="1 0 1 1"/> <!-- Magenta sólido -->
   </material>
   <material name="yellow">
-    <color rgba="1 1 0 1"/>
+    <color rgba="1 1 0 1"/> <!-- Amarillo sólido -->
   </material>
   
-  <!--Macros-->
-  <!--Eslabones-->
+  <!-- =================================================================== -->
+  <!-- MACROS (PLANTILLAS): Generadores de eslabones y juntas              -->
+  <!-- =================================================================== -->
+
+  <!-- Macro 1: Crea un eslabón básico con geometría de caja -->
   <xacro:macro name="link_macro" params="name box:='0 0 0' xyz:='0 0 0' rpy:='0 0 0' material:='black'">
     <link name="${name}">
-    <visual>
-      <geometry>
-        <box size="${box}"/>
-      </geometry>
-      <origin xyz="${xyz}" rpy="${rpy}"/>
-      <material name="${material}"/>
-    </visual>
-  </link>
+      <visual>
+        <geometry>
+          <box size="${box}"/>
+        </geometry>
+        <origin xyz="${xyz}" rpy="${rpy}"/>
+        <material name="${material}"/>
+      </visual>
+    </link>
   </xacro:macro>
+
+  <!-- Macro 2 (NUEVA): Crea un eslabón usando un archivo de malla 3D (ej. .stl o .dae) -->
+  <!-- Recibe el parámetro obligatorio 'mesh' con el nombre del archivo -->
   <xacro:macro name="link_mesh_macro" params="name box:='0 0 0' xyz:='0 0 0' rpy:='0 0 0' material:='black' mesh">
     <link name="${name}">
-    <visual>
-      <geometry>
-        <mesh filename="package://${pkg}/meshes/${mesh}" />
-      </geometry>
-      <origin xyz="${xyz}" rpy="${rpy}"/>
-      <material name="${material}"/>
-    </visual>
-  </link>
+      <visual>
+        <geometry>
+          <!-- Carga el archivo 3D desde la carpeta 'meshes' dentro del paquete definido en ${pkg} -->
+          <mesh filename="package://${pkg}/meshes/${mesh}" />
+        </geometry>
+        <origin xyz="${xyz}" rpy="${rpy}"/> <!-- Posición y rotación del modelo 3D -->
+        <material name="${material}"/>      <!-- Color aplicado a la malla -->
+      </visual>
+    </link>
   </xacro:macro>
   
-  <!--Juntas-->
+  <!-- Macro 3: Crea juntas rotacionales con eje Z y límites fijos -->
   <xacro:macro name="joint_macro" params="name type parent child rpy xyz">
-  <joint name="${name}" type="${type}"> 
-    <parent link="${parent}"/>
-    <child link="${child}"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-3.14" upper ="3.14" effort="10.0" velocity="10.0"/>
-    <origin rpy="${rpy}" xyz="${xyz}"/> 
-  </joint>
+    <joint name="${name}" type="${type}"> 
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-3.14" upper="3.14" effort="10.0" velocity="10.0"/>
+      <origin rpy="${rpy}" xyz="${xyz}"/> 
+    </joint>
   </xacro:macro>
   
-  <!--Eslabones-->
+  <!-- =================================================================== -->
+  <!-- INSTANCIACIÓN DE ESLABONES                                          -->
+  <!-- =================================================================== -->
+  <!-- La base sigue siendo una caja simple usando 'link_macro' -->
   <xacro:link_macro      name="base_link"      box="0.5 0.5 0.1"   xyz="0 0 -0.05" material="black"/>
+  <!-- Los tres eslabones móviles ahora cargan el archivo 'link.stl' con distintos colores -->
   <xacro:link_mesh_macro name="shoulder_link"  box="0.3 0.05 0.05" xyz="0.15 0 0"  material="cyan"    mesh="link.stl"/>
   <xacro:link_mesh_macro name="arm_link"       box="0.3 0.05 0.05" xyz="0.15 0 0"  material="magenta" mesh="link.stl"/>
   <xacro:link_mesh_macro name="forearm_link"   box="0.3 0.05 0.05" xyz="0.15 0 0"  material="yellow"  mesh="link.stl"/>
-  <!--Juntas-->
+
+  <!-- =================================================================== -->
+  <!-- INSTANCIACIÓN DE JUNTAS: Conectan los eslabones en serie            -->
+  <!-- =================================================================== -->
   <xacro:joint_macro name="shoulder_joint"  type="revolute" parent="base_link"      child="shoulder_link" rpy="1.57 0 0"  xyz="0 0 0"/>
   <xacro:joint_macro name="arm_joint"       type="revolute" parent="shoulder_link"  child="arm_link"      rpy="0 0 0"     xyz="0.3 0 0"/>
   <xacro:joint_macro name="forearm_joint"   type="revolute" parent="arm_link"       child="forearm_link"  rpy="0 0 0"     xyz="0.3 0 0"/>

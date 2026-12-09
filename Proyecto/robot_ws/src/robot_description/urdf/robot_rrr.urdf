@@ -1,28 +1,42 @@
+<!-- Etiqueta raíz: define el nombre del robot y habilita el espacio de nombres de Xacro (para usar macros/variables si se requiere) -->
 <robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <!--Descripción de los eslabones-->
+
+  <!-- =================================================================== -->
+  <!-- DESCRIPCIÓN DE LOS ESLABONES (LINKS): Cuerpos rígidos del robot     -->
+  <!-- =================================================================== -->
+
+  <!-- Eslabón base: plataforma cuadrada sobre la que se monta el brazo -->
   <link name="base_link">
-    <visual>
+    <visual> <!-- Propiedades estrictamente visuales (no afectan colisiones ni física) -->
       <geometry>
+        <!-- Caja de 0.5 m de largo (X), 0.5 m de ancho (Y) y 0.1 m de alto (Z) -->
         <box size="0.5 0.5 0.1"/>
       </geometry>
+      <!-- Desplaza el centro de la caja -0.05 m en Z para que su cara superior quede exactamente en Z = 0 -->
       <origin xyz="0 0 -0.05"/>
       <material name="black">
+        <!-- Color en formato RGBA (Rojo, Verde, Azul, Transparencia): negro semitransparente (50%) -->
         <color rgba="0 0 0 0.5"/>
       </material>
     </visual>
   </link>
 
+  <!-- Primer eslabón móvil (hombro) -->
   <link name="shoulder_link">
     <visual>
       <geometry>
+        <!-- Barra de 0.3 m de longitud (X) y sección cuadrada de 0.05 x 0.05 m -->
         <box size="0.3 0.05 0.05"/>
       </geometry>
+      <!-- Desplaza la geometría 0.15 m en X (la mitad de su largo) para que el pivote quede en un extremo y no en el centro -->
       <origin xyz="0.15 0 0"/>
       <material name="cyan">
-        <color rgba="0 1 1 1"/>
+        <color rgba="0 1 1 1"/> <!-- Cian sólido -->
       </material>
     </visual>
   </link>
+
+  <!-- Segundo eslabón móvil (brazo): misma geometría y desplazamiento de pivote que el hombro -->
   <link name="arm_link">
     <visual>
       <geometry>
@@ -30,10 +44,12 @@
       </geometry>
       <origin xyz="0.15 0 0"/>
       <material name="magenta">
-        <color rgba="1 0 1 1"/>
+        <color rgba="1 0 1 1"/> <!-- Magenta sólido -->
       </material>
     </visual>
   </link>
+
+  <!-- Tercer eslabón móvil (antebrazo): misma geometría y desplazamiento de pivote -->
   <link name="forearm_link">
     <visual>
       <geometry>
@@ -41,31 +57,44 @@
       </geometry>
       <origin xyz="0.15 0 0"/>
       <material name="yellow">
-        <color rgba="1 1 0 1"/>
+        <color rgba="1 1 0 1"/> <!-- Amarillo sólido -->
       </material>
     </visual>
   </link>
 
-  <!--Descripción de las juntas-->
-  <joint name="shoulder_joint" type="revolute"> <!--tipo de junta: revolute, prismatic, fixed-->
-    <parent link="base_link"/>
-    <child link="shoulder_link"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-3.14" upper ="3.14" effort="10.0" velocity="10.0"/>
-    <origin rpy="1.57 0 0" xyz="0 0 0"/> <!--roll, pitch, yaw-->
+  <!-- =================================================================== -->
+  <!-- DESCRIPCIÓN DE LAS JUNTAS (JOINTS): Conexiones y movimiento         -->
+  <!-- =================================================================== -->
+
+  <!-- Junta 1 (hombro): junta rotacional (revolute) con límites de ángulo -->
+  <joint name="shoulder_joint" type="revolute">
+    <parent link="base_link"/>     <!-- Eslabón fijo de referencia -->
+    <child link="shoulder_link"/>  <!-- Eslabón que se moverá -->
+    <axis xyz="0 0 1"/>            <!-- Eje de rotación local: gira alrededor de su eje Z -->
+    <!-- Límites: de -3.14 a +3.14 rad (-180° a +180°), torque máx. 10 N·m, velocidad máx. 10 rad/s -->
+    <limit lower="-3.14" upper="3.14" effort="10.0" velocity="10.0"/>
+    <!-- Posición en (0,0,0) de la base, rotada 1.57 rad (90°) en Roll (eje X) para que el brazo se mueva en un plano vertical -->
+    <origin rpy="1.57 0 0" xyz="0 0 0"/>
   </joint>
-  <joint name="arm_joint" type="revolute"> <!--tipo de junta: revolute, prismatic, fixed-->
+
+  <!-- Junta 2 (codo/brazo): conecta el extremo del hombro con el inicio del brazo -->
+  <joint name="arm_joint" type="revolute">
     <parent link="shoulder_link"/>
     <child link="arm_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-3.14" upper ="3.14" effort="10.0" velocity="10.0"/>
+    <limit lower="-3.14" upper="3.14" effort="10.0" velocity="10.0"/>
+    <!-- Se ubica a 0.3 m en X (justo al final de shoulder_link) sin rotación adicional -->
     <origin xyz="0.3 0 0" rpy="0 0 0"/>
   </joint>
-  <joint name="forearm_joint" type="revolute"> <!--tipo de junta: revolute, prismatic, fixed-->
+
+  <!-- Junta 3 (muñeca/antebrazo): conecta el extremo del brazo con el inicio del antebrazo -->
+  <joint name="forearm_joint" type="revolute">
     <parent link="arm_link"/>
     <child link="forearm_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-3.14" upper ="3.14" effort="10.0" velocity="10.0"/>
+    <limit lower="-3.14" upper="3.14" effort="10.0" velocity="10.0"/>
+    <!-- Se ubica a 0.3 m en X (al final de arm_link); al omitir rpy, asume "0 0 0" por defecto -->
     <origin xyz="0.3 0 0"/>
   </joint>
+
 </robot>
